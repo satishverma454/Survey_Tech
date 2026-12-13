@@ -102,7 +102,7 @@ with st.container(border=True,horizontal=True,horizontal_alignment='center',vert
 
             else:
                 pass
-            st.session_state[name] = update_df(st.session_state['df'],data)
+            st.session_state[name] = update_df(st.session_state[name],data)
     else:
         st.error('Invalid Data')
 

@@ -99,6 +99,11 @@ with st.container(border=True,horizontal=True,horizontal_alignment='center',vert
                     'FS':[middle],
                     'Remarks':[remarks]
                 }
+            elif sight == 'FS' and distance != 0:
+                data = {
+                    'Distance' : [distance],
+                    'FS' : [middle],
+                    'Remarks':[remarks]
 
             else:
                 pass

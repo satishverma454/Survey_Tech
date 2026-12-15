@@ -103,7 +103,7 @@ if 'show_check' not in st.session_state:
 
 def show_check_func():
     st.session_state['show_check'] = True
-arith_check=st.button('arith_check',on_click=show_check_func)
+arith_check=st.button('Arithmetic Check',on_click=show_check_func)
 
 if arith_check and st.session_state['show_check'] == True:
     check_result=arithmetic_check(st.session_state[name])

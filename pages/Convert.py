@@ -56,4 +56,4 @@ elif upload and len(file_upload)>0:
 
 else:
 
-    st.rerun()
+    pass

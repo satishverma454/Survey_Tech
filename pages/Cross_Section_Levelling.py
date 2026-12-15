@@ -5,7 +5,23 @@ import numpy as np
 
 name = "cross_section_levelling"
 st.title('Cross Section Levelling',text_alignment='center')
-st.text('In this section, you can do record the observations for cross section levelling.')
+st.text('In this section, you can do record the observations for cross section levelling.Refer to guide below for better use of this tool')
+
+if 'cross_guide' not in st.session_state:
+    st.session_state['cross_guide'] = False
+
+def show_cross_guide():
+    st.session_state['cross_guide'] = True
+def hide_cross_guide():
+    st.session_state['cross_guide'] = False
+
+if st.button('Guide', on_click = show_cross_guide) and st.session_state['cross_guide'] == True:
+    st.header('Guide')
+    with st.container(border= True):
+        st.text("""1. First reading is always BS. The system auto takes your reading as BS if you try to give other observation at first. Also, you must define the known RL always at the start.  \n2. You must define the right or left distance (not both) for the IS reading. If defined both, it records for left side. \n3. Use 'delete last' button to delete wrong inputs. \n4. Download your observations before you exit, otherwise it will be lost. 
+""")
+        st.text("Hope you understand! Have a good day!")
+        st.button('Hide', on_click = hide_cross_guide)
 
 if name not in st.session_state:
     st.session_state[name] = pd.DataFrame(columns=['Distance','Chainage','Distance Left','Distance Center','Distance Right','BS','IS','FS','HI','RL','Remarks'])

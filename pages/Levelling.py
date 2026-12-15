@@ -5,7 +5,7 @@ import time
 
 name = "levelling"
 st.title('LEVELLING',text_alignment='center')
-st.text("""This is the levelling section which is suitable for all type of levelling except cross section levelling. There is a dedicated section for cross section levelling. By default it uses rise/fall method. Users will be able to use height of instrument method too in future. Here you can record your levelling data in field. The features of this system includes the following:\n1. Auto rise, fall, RL calculation.\n2. Validates the observation before recording, so there is no chance of error\n3. Saves time by doing all calculation and validation.\n4. For fly levelling you can ignore IS column always and take the BS and FS reading at regular interva.""")
+st.text("""This is the levelling section which is suitable for all type of levelling except cross section levelling. There is a dedicated section for cross section levelling. By default it uses rise/fall method. Users will be able to use height of instrument method too in future. Here you can record your levelling data in field. The features of this system includes the following:\n\n1. Auto rise, fall, RL calculation.\n2. Validates the observation before recording, so there is no chance of error\n3. Saves time by doing all calculation and validation.\n4. For fly levelling you can ignore IS column always and take the BS and FS reading at regular interva.""")
 
 def show_guide():
     st.session_state['guide'] = True

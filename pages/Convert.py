@@ -15,7 +15,7 @@ file_upload=st.file_uploader(label="Upload your shapefile: .shp, .prj, .dbf, .sh
 with st.container(key="buttons",width="content",horizontal_alignment="left") as cont:
     upload=st.button(label="Upload")
 
-if upload and len(file_upload)>0:
+if upload and len(file_upload)>0 and any(file_upload.name.lower().endswith(".shp")):
     with tempfile.TemporaryDirectory() as tmpdir:
         for file in file_upload:
             file_path=os.path.join(tmpdir,file.name)
@@ -51,3 +51,6 @@ if upload and len(file_upload)>0:
         gdf.plot(ax=ax)
         
         st.pyplot(fig)
+else:
+    st.error("Only shapefile allowed")
+    st.rerun()

@@ -5,7 +5,24 @@ import time
 
 name = "road_alignment"
 st.title('Road Alignment Survey',text_alignment='center')
-st.text("In this section, you can record the observation of road alignment survey that is used for setting out of the curves.")
+st.text("In this section, you can record the observation of road alignment survey that is used for setting out of the curves i.e the elements of curves like tangent length, BC, MC,EC, chainages and so on. Users are required to input the primary observations like radius, distance, and deflection that's it. Other tasks are automatic, once completed you will have a complete road survey record in table.")
+
+if 'road_guide' not in st.session_state:
+    st.session_state['road_guide'] = False
+
+def show_road_guide():
+    st.session_state['road_guide'] = True
+def hide_road_guide():
+    st.session_state['road_guide'] = False
+
+if st.button('Guide',on_click= show_road_guide) and st.session_state['road_guide'] == True:
+    st.header('Guide')
+    with st.container(border=True):
+        st.text("""1. First input is always at chainage 0 + 000 but you can define any distance as you might need to start from middle of the work. For example: previous day chainage was 0 + 940 and today you have to start from where you had stopped.\n2. In the second input, you must enter the known bearing otherwise it will do wrong bearing computation which will impact the calculation. \n3. Then, afterward, the bearing section becomes inactive. \4. The compulsory sections are IP, distance, deflection. if any one is left, you may not see the send button. \n5. Total number of records can be seen below the table.
+        """)
+        st.text("Hope you understand!")
+        st.button('Hide',on_click = hide_road_guide)
+
 
 if name not in st.session_state:
      st.session_state[name] = pd.DataFrame(columns=['IPs','Distance Between IPs','Deflection','Right/Left','Radius','Tangent Length','Curve Length','Mid-ordinate','Apex Distance','Ch. IP','Ch. BC','Ch. MC','Ch. EC','Bearing','Remarks'])

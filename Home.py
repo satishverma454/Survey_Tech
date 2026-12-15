@@ -18,5 +18,6 @@ if st.session_state['feedback'] != "" and send:
 
     st.success("Your feedback successfully sent.")
     time.sleep(2)
+    st.session_state['feedback'] = ""
     st.rerun()
 

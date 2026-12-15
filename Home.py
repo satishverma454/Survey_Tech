@@ -12,7 +12,7 @@ st.text("This is designed with the purpose of assisting the surveyors to manage 
 feed_back=st.text_area("Feedback here",max_chars=300,placeholder="Feedback of max characters 300")
 
 def send_feedback():
-    st.markdown("""<a href = 'mailto:satishsony1922@gmail.com'""")
+    st.markdown("""<a href = 'mailto:satishsony1922@gmail.com'> </a>""")
 send = st.button('Send',on_click = send_feedback)
 if feed_back and send:
 

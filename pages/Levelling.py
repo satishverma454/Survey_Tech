@@ -2,9 +2,10 @@ import streamlit as st
 from calculation_logic import update_df,rise_fall,distance_chainage,calculate_rl,calculate_next_chainage,arithmetic_check
 import pandas as pd
 import time
+
 name = "levelling"
 st.title('LEVELLING',text_alignment='center')
-st.text("""This is the levelling section which is suitable for all type of levelling except cross section levelling. There is a dedicated section for cross section levelling. By default it uses rise/fall method. Users will be able to use height of instrument method too in future. Here you can record your levelling data in field. The features of this system includes the following:\n1. Auto rise, fall, RL calculation.\n2. Validates the observation before recording, so there is no chance of error\n3. Saves time by doing all calculation and validation.\n4. For fly levelling you can ignore IS column always and take the reading.""")
+st.text("""This is the levelling section which is suitable for all type of levelling except cross section levelling. There is a dedicated section for cross section levelling. By default it uses rise/fall method. Users will be able to use height of instrument method too in future. Here you can record your levelling data in field. The features of this system includes the following:\n1. Auto rise, fall, RL calculation.\n2. Validates the observation before recording, so there is no chance of error\n3. Saves time by doing all calculation and validation.\n4. For fly levelling you can ignore IS column always and take the BS and FS reading at regular interva.""")
 
 def show_guide():
     st.session_state['guide'] = True
@@ -17,10 +18,8 @@ if 'guide' not in st.session_state:
 if st.session_state['guide'] == True and guide_btn:
     st.header('Guide')
     with st.container(border=True):
-        st.text("""1. You must input the distance, and other fields except remark. You will notice the compulsory field as the 'send' button will not show if something is missing.\n2. At the start, you are recommended to enter the Know RL as it will be hidden in second input. If not, the RL will not be calculated or it will not meet expectation.\n3. If any row is wrong, just delete it instantly using 'delete last row' button.\n2. Once you are done, you can download the excel file using download icon at the right corner of the table. All 'None' will be removed. """)
+        st.text("""1. You must input the distance, and other fields except remark. You will notice the compulsory field as the 'send' button will not show if something is missing.\n2. At the start, you are recommended to enter the known RL as it will be hidden in second input. If not, the RL will not be calculated or it will perform unexpectedly.\n3. If any row is wrong, just delete it instantly using 'delete last' button.\n4. Once you are done, you can download the excel file using download icon at the right corner of the table. All 'None' will be removed.\n5. It is recommended that you download the file once you are done before existing otherwise it will be lost as there is no service to store your project.""")
         st.button('Hide',on_click=hide_guide)
-        if st.button('Video'):
-            st.video(data=r'levelling\guide.mp4',autoplay=True,muted=True)
 
 if name not in st.session_state:
     st.session_state[name]=pd.DataFrame(columns=['Distance','Chainage','BS','IS','FS','Rise','Fall','RL','Remarks'])

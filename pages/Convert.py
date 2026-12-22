@@ -55,5 +55,5 @@ elif upload and len(file_upload)>0:
     st.error("Only shapefiles are allowed")
 
 else:
-
+    st.error('first upload file!')
     pass

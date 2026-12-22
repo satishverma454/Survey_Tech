@@ -5,7 +5,7 @@ import time
 if 'feedback' not in st.session_state:
     st.session_state['feedback'] = None
 
-
+st.title('Survey Guru')
 st.title("Welcome to Survey Guru - A Survey Assistant")
 st.markdown("""designed by <a href='https://github.com/satishverma454'>Satish Verma</a>""",unsafe_allow_html=True)
 
